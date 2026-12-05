@@ -45,6 +45,41 @@ Flags can be combined, for example `af`. The `n` format is intended for display;
 
 Full unit names can be localized for Dutch (`nl`), German (`de`), and French (`fr`) using built-in resources. The format provider determines the culture; `UnitFormatInfo.Register` can register or override a localizer for an application. Abbreviations remain culture-independent. See the repository README for custom-localizer examples.
 
+### Custom localizers
+
+To add or replace a language in your own application, register a localizer for a culture via `UnitFormatInfo.Register`; this takes precedence over the built-in resource files, and `UnitFormatInfo.Unregister` removes it again. 
+The easiest way to add a localizer is by creating a custom resource file and passing it to `DefaultUnitNameLocalizer.FromResource`,
+Alternatively, you can implement your own localizer by subclassing `UnitNameLocalizer` or implementing `IUnitNameLocalizer` directly. The following example shows how to derive from `UnitNameLocalizer`. 
+It builds names from the structure of each unit (`IUnit.NameParts`), so you only translate the declared units and the prefixes; prefixed and composite units (e.g. `kilometer per hour`) are composed automatically. 
+Everything that is not overridden falls back to English:
+
+```csharp
+sealed class SpanishUnitNames : UnitNameLocalizer
+{
+    // Declared units are identified by a stable key: "{UnitType}.{Property}", e.g. "LengthUnit.Meter"
+    protected override bool TryGetDeclaredName(string key, [NotNullWhen(true)] out string? name)
+    {
+        name = key switch
+        {
+            "TimeUnit.Second" => "segundo",
+            "TimeUnit.Hour" => "hora",
+            _ => null
+        };
+        return name is not null;
+    }
+
+    // Grammar of composite units: the word for "per" and powers written after ("squared") or before ("cubic") the unit
+    protected override string PerWord => "por";
+    protected override string GetPowerSuffix(uint power) => power == 2 ? "al cuadrado" : $"a la potencia {power}";
+}
+
+UnitFormatInfo.Register(new CultureInfo("es"), new SpanishUnitNames());
+
+acceleration.ToString("|n", new CultureInfo("es-ES")); // "9,81 meter por segundo al cuadrado"
+```
+
+Override `GetPrefixName` to translate metric and binary prefixes (`kilo`, `kibi`, ...), `GetPrefixedName` or `GetTermName` to change how prefixes and powers are combined with a unit, or `GetCompositeName` for a completely different word order. For full control, implement `IUnitNameLocalizer` directly. `IUnit.NameParts` describes each name as a `SimpleUnitName` (declared or custom unit, with its key), a `PrefixedUnitName` (prefix + unit) or a `CompositeUnitName` (units with their powers, negative in the denominator).
+
 ## JSON serialization
 
 Register the System.Text.Json converters on your serializer options:
