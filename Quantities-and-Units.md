@@ -62,33 +62,154 @@ var registered = FrequencyUnit.AllUnits;
 # Special unit types
 This section describes unit types that have special behavior or require additional considerations.
 
-## Referenced pressures
+## Pressure references (absolute, gauge and differential)
 
-Pressure values can be referenced to different baselines. Quantify.NET models the reference in the type parameter of `Pressure<TValue, TReference>`, helping prevent accidental mixing of absolute, gauge, and differential values.
+Pressures are often measured relative to a reference. `Pressure<TValue, TReference>` stores the reference in the type, so pressures with different references can't be mixed by accident:
 
-| Reference | Unit postfix | Reference point |
-| --- | --- | --- |
-| `Absolute` | `(a)` | Perfect vacuum (0 Pa) |
-| `Gauge` | `(g)` | Standard atmospheric pressure (101325 Pa) |
-| `Differential` | `(d)` | A pressure difference with no known absolute reference |
+|Reference|Postfix|Referenced to|
+|---|---|---|
+|`Absolute`|`(a)`|A perfect vacuum (0 Pa)|
+|`Gauge`|`(g)`|Standard atmospheric pressure (1 atm = 101325 Pa)|
+|`Differential`|`(d)`|Another, unknown pressure (a pressure difference)|
 
-Create referenced units with `Absolute()`, `Gauge()`, `Differential()`, or `ReferencedTo<TReference>()`:
+Referenced units are created from any `PressureUnit` with the `Absolute()`, `Gauge()`, `Differential()` or `ReferencedTo<TReference>()` extension methods:
 
 ```csharp
 using Quantify.NET.Quantities;
 using Quantify.NET.Quantities.Units;
 
+PressureUnit<Gauge> barGauge = PressureUnit.Bar.Gauge();          // "bar (g)"
+PressureUnit<Absolute> pascalAbsolute = PressureUnit.Pascal.Absolute(); // "Pa (a)"
+PressureUnit<Differential> barDifferential = PressureUnit.Bar.ReferencedTo<Differential>(); // "bar (d)"
+PressureUnit unreferenced = barGauge.BaseForm;                   // PressureUnit.Bar
+
 var tyre = Pressure<double, Gauge>.Of(2.2, PressureUnit.Bar.Gauge());
-Pressure<double, Gauge> inPascals = tyre.ConvertTo(PressureUnit.Pascal.Gauge());
+
+// Unit conversions keep the reference
+Pressure<double, Gauge> tyreInPascal = tyre.ConvertTo(PressureUnit.Pascal.Gauge()); // 220000 Pa (g)
+
+// Differential pressures are the delta type: they can be added to or subtracted from any referenced pressure.
+// The result keeps the unit and reference of the left operand.
+var drop = Pressure<double, Differential>.Of(30000, PressureUnit.Pascal.Differential());
+Pressure<double, Gauge> afterLeak = tyre - drop;                // 1.9 bar (g)
+
+// Casting to an unreferenced Pressure<TValue> ignores the reference pressure, the value is reinterpreted.
+var atm = Pressure<double, Gauge>.Of(0, PressureUnit.Bar.Gauge());
+Pressure<double> unreferenced = (Pressure<double>)atm;          // 0 bar
 ```
 
-Conversions between reference types use `ConvertTo<TReferenceTo>()`:
+To convert between references, use the `ConvertTo<TReferenceTo>` method of `Pressure<TValue, TReference>`.
 
 ```csharp
-var absolute = tyre.ConvertTo<Absolute>();
-var gauge = absolute.ConvertTo<Gauge>();
+var absoluteTyre = tyre.ConvertTo<Absolute>();   // 3.21325 bar (a)
+var gaugeTyre = absoluteTyre.ConvertTo<Gauge>(); // 2.2 bar (g)
 ```
 
-Differential pressure represents a delta and can be added to or subtracted from a referenced pressure; the result retains the reference and unit of the left operand. A differential pressure cannot be converted to or from absolute or gauge pressure because its reference is unknown; such a conversion throws `InvalidOperationException`.
+A differential pressure has no known reference, so converting it to or from `Absolute` or `Gauge` throws an `InvalidOperationException`.
 
-Casting a referenced pressure to the unreferenced `Pressure<TValue>` discards the reference and reinterprets the value; it does not apply an atmospheric-pressure offset.
+## Normal and standard volumes
+
+The volume of a gas depends on its temperature and pressure, so gas volumes and flows are often specified at reference conditions. `NormalVolume` and `StandardVolume` (and the corresponding `NormalVolumeFlow` and `StandardVolumeFlow`) store these conditions in their unit type, `VolumeUnit<TConditions>` and `VolumeFlowUnit<TConditions>`, so they can't be mixed with each other or with an actual `Volume` by accident:
+
+|Conditions|Postfix|ASCII postfix|Temperature|Pressure|
+|---|---|---|---|---|
+|`NormalConditions`|`ₙ` (subscript n)|`n`|0 °C|1 atm (101325 Pa)|
+|`StandardConditions`|`ₛ` (subscript s)|`s`|20 °C|1 atm (101325 Pa)|
+
+Units at conditions are created from any `VolumeUnit` or `VolumeFlowUnit` with the `Normal()`, `Standard()` or `AtConditions<TConditions>()` extension methods:
+
+```csharp
+using Quantify.NET.Quantities;
+using Quantify.NET.Quantities.Units;
+
+VolumeUnit<NormalConditions> normalCubicMeter = VolumeUnit.SIBaseUnit.Normal();      // "m³ₙ"
+VolumeUnit<StandardConditions> standardLiter = VolumeUnit.Liter.Standard();          // "lₛ"
+VolumeFlowUnit<NormalConditions> normalCubicMeterPerHour = VolumeFlowUnit.CreateFrom(LengthUnit.Meter, TimeUnit.Hour).Normal(); // "m³ₙ·h⁻¹"
+VolumeUnit actual = standardLiter.BaseForm;                                          // VolumeUnit.Liter
+
+var gas = NormalVolume.Parse("1200 m³ₙ");
+
+NormalVolumeFlow flow = gas / Time.Of(4, TimeUnit.Hour);                            // 300 m³ₙ·h⁻¹
+NormalVolume perDay = flow * Time.Of(1, TimeUnit.Day);                              // 7200 m³ₙ
+Time duration = gas / flow;                                                         // 14400 s
+
+// Converting between normal and standard conditions applies the ideal gas law: V₂ = V₁ · (p₁ / p₂) · (T₂ / T₁)
+StandardVolume standard = (StandardVolume)gas;                                      // ≈ 1287.86 m³ₛ
+StandardVolumeFlow standardFlow = (StandardVolumeFlow)flow;                         // ≈ 321.97 m³ₛ·h⁻¹
+```
+
+The gas flow units of mass flow controllers are available in `NormalVolumeFlowUnits`. Although their names say "standard", they are specified at normal conditions (0 °C and 1 atm), so they are units of `NormalVolumeFlow`:
+
+|Unit|Abbreviation|Equal to|
+|---|---|---|
+|`NormalVolumeFlowUnits.SCCM`|`sccm`|ccₙ·m⁻¹|
+|`NormalVolumeFlowUnits.SLPM`|`slpm`|lₙ·m⁻¹|
+|`NormalVolumeFlowUnits.SLM`|`slm`|lₙ·m⁻¹ (alias of `slpm`)|
+
+```csharp
+NormalVolumeFlow flow = NormalVolumeFlow.Parse("500 sccm");                         // 500 sccm
+NormalVolumeFlow slpm = flow.ConvertTo(NormalVolumeFlowUnits.SLPM);                  // 0.5 slpm
+NormalVolume volume = flow * Time.Of(1, TimeUnit.Hour);                             // 30000 ccₙ
+```
+
+The plain ASCII postfix can be used instead of the subscript: the units parse from e.g. `m^3n`, `m^3n/h` or `m³s/h`, and the ASCII format (`a`) writes it, e.g. `m^3n.h^-1` (or `m^3n/h` with `af`).
+
+## Ratios
+
+`Ratio` is a dimensionless quantity with its own `RatioUnit`, so it can be converted, compared, parsed and formatted like any other quantity:
+
+|Unit|Abbreviation|Factor|
+|---|---|---|
+|`RatioUnit.ToOne` (base unit)|`:1`|1|
+|`RatioUnit.PerUnit`|`pu`|1|
+|`RatioUnit.Percent`|`%`|10^-2|
+|`RatioUnit.PerMille`|`‰`|10^-3|
+|`RatioUnit.Permyriad`|`‱`|10^-4|
+|`RatioUnit.PartsPerMillion`|`ppm`|10^-6|
+|`RatioUnit.PartsPerBillion`|`ppb`|10^-9|
+|`RatioUnit.PartsPerTrillion`|`ppt`|10^-12|
+
+```csharp
+using Quantify.NET.Extensions.Builders;
+using Quantify.NET.Quantities;
+using Quantify.NET.Quantities.Units;
+
+Ratio share = Ratio.Of(25, RatioUnit.Percent);       // "25 %"
+Ratio<double> impurity = 150d.PartsPerMillion;        // "150 ppm"
+Ratio odds = Ratio.Of(2, RatioUnit.ToOne);           // "2:1", or "2 to 1" with the "|n" format
+
+Ratio parsed = Ratio.Parse("25 %");
+Ratio oddsInPercent = odds.ConvertTo(RatioUnit.Percent); // "200 %"
+bool equal = share == Ratio.Of(0.25, RatioUnit.ToOne); // true
+```
+
+Dividing two quantities of the same type results in a `Ratio<TValue>` (implicitly convertible to `Ratio`). The units of both operands are kept in the composite ratio unit, so no precision is lost until the ratio is converted:
+
+```csharp
+Ratio<double> ratio = Length.Of(1, LengthUnit.Centi.Meter) / Length.Of(2, LengthUnit.Meter); // "0.5 cm/m"
+
+Ratio percentage = ratio.ConvertTo(RatioUnit.Percent);     // "0.5 %"
+Ratio toOne = ratio.ConvertTo(RatioUnit.ToOne);            // "0.005:1"
+
+Ratio content = Mass.Of(250, MassUnit.Gram) / Mass.Of(1, MassUnit.Kilo.Gram); // "250 g/kg" (25 %)
+```
+
+Quantities can be scaled by multiplying or dividing them by a ratio. The ratio is converted to `RatioUnit.ToOne` and the result keeps the unit of the quantity:
+
+```csharp
+Length scaled = Length.Of(10, LengthUnit.Meter) * share;          // "2.5 m"
+Length whole = scaled / share;                                    // "10 m"
+Mass trace = impurity * Mass.Of(200, MassUnit.Gram);             // "0.03 g"
+Length<float> doubledLength = Length<float>.Of(10, LengthUnit.Meter) * Ratio<float>.Of(2, RatioUnit.ToOne); // "20 m"
+Ratio compound = share * Ratio.Of(20, RatioUnit.Percent);        // "5 %"
+```
+
+Double based quantities accept both `Ratio` and `Ratio<double>`, generic quantities accept `Ratio<TValue>`. Dividing a ratio by a ratio is the division of two quantities of the same type, so it results in a composite ratio (e.g. `%/%`) just like `a / b` above. Quantities relative to a reference point (`Temperature`, `ElectricPotential` and referenced pressures `Pressure<TValue, TReference>`) can't be multiplied or divided by a ratio, because the result would depend on that reference point; scale their difference types (e.g. `TemperatureDifference`) instead.
+
+`ratio.Value` and the explicit `(double)ratio` cast return the value in the ratio's *current* unit (`0.5` for `0.5 cm/m`). Convert to `RatioUnit.ToOne` first when the ratio is needed as a plain number:
+
+```csharp
+double factor = (double)share.ConvertTo(RatioUnit.ToOne);   // 0.25
+```
+
+> **Migrating from `Quantify.NET.Values.Ratio`**: the former `Ratio<T>` and `Ratio<TQuantity, T>` value types in the `Quantify.NET.Values` namespace are obsolete. They are implicitly convertible from the `Ratio<T>` quantity (converted to `RatioUnit.ToOne`), so existing code like `Ratio<Length, double> r = a / b;` keeps compiling and returns the same value. Note that code using `var r = a / b;` now gets the `Ratio<T>` quantity, whose `Value` is expressed in the composite unit (e.g. `cm/m`).

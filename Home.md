@@ -8,5 +8,6 @@ Quantify.NET is a strongly typed .NET library for working with physical quantiti
 - [Quantities and units](Quantities-and-Units) — choose numeric types, compose units, and inspect available units.
 - [Parsing, formatting, and JSON](Parsing-Formatting-and-Json) — handle text input, display, localization, and serialization.
 - [Repository guide](Repository-Guide) — find examples, tests, and source-generator projects.
+- [Benchmarks](Benchmarks) — see performance and allocation results.
 
 For the complete quantity catalog and full API examples, see the [repository README](https://github.com/kgroener/Quantify.NET#readme).
