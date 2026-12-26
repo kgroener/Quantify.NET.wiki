@@ -116,4 +116,4 @@ Because composite units are combined recursively, the sequence can be very large
 
 - [Custom units](Custom-Units) — add application-specific units to the registered catalog.
 - [Supported quantities](Supported-Quantities) — the quantity catalog.
-- [Parsing](Parsing-Formatting-and-Json/Parsing) — parse simple and composite unit abbreviations.
+- [Parsing](Parsing) — parse simple and composite unit abbreviations.

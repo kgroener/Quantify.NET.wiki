@@ -6,19 +6,19 @@ Quantify.NET is a strongly typed .NET library for working with physical quantiti
 
 - [Getting started](Getting-Started) — install the package, create a quantity, convert units, and use fluent builders.
 - [Quantities and units](Quantities-and-Units) — type-safe quantities, conversion, composition, numeric types, custom units, and special quantity types.
-  - [Supported quantities](Quantities-and-Units/Supported-Quantities) — the complete catalog, SI units, descriptions, and links to per-quantity detail pages.
-  - [Unit composition and discovery](Quantities-and-Units/Unit-Composition) — composite units, metadata, and lazy unit enumeration.
-  - [Numeric types](Quantities-and-Units/Numeric-Types) — generic quantities and rational numeric representations.
-  - [Custom units](Quantities-and-Units/Custom-Units) — register application-specific units and conversion factors.
-  - [Pressure references](Quantities-and-Units/Pressure-References) — absolute, gauge, and differential pressures.
-  - [Normal and standard volumes](Quantities-and-Units/Normal-and-Standard-Volumes) — gas volumes and flows at reference conditions.
-  - [Ratios](Quantities-and-Units/Ratios) — dimensionless ratios, percentages, and scaling quantities.
+  - [Supported quantities](Supported-Quantities) — the complete catalog, SI units, descriptions, and links to per-quantity detail pages.
+  - [Unit composition and discovery](Unit-Composition) — composite units, metadata, and lazy unit enumeration.
+  - [Numeric types](Numeric-Types) — generic quantities and rational numeric representations.
+  - [Custom units](Custom-Units) — register application-specific units and conversion factors.
+  - [Pressure references](Pressure-References) — absolute, gauge, and differential pressures.
+  - [Normal and standard volumes](Normal-and-Standard-Volumes) — gas volumes and flows at reference conditions.
+  - [Ratios](Ratios) — dimensionless ratios, percentages, and scaling quantities.
 - [Parsing, formatting, and JSON](Parsing-Formatting-and-Json) — read and display quantities, localize names, and serialize them.
-  - [Parsing](Parsing-Formatting-and-Json/Parsing) — parse quantities and units from text.
-  - [Parsing options and ambiguous units](Parsing-Formatting-and-Json/Parsing-Options) — control notation, ASCII substitution, and ambiguity resolution.
-  - [Formatting](Parsing-Formatting-and-Json/Formatting) — format values and units with .NET format strings.
-  - [Localization](Parsing-Formatting-and-Json/Localization) — built-in and custom unit-name localizers.
-  - [JSON serialization](Parsing-Formatting-and-Json/Json-Serialization) — object and compact string representations.
+  - [Parsing](Parsing) — parse quantities and units from text.
+  - [Parsing options and ambiguous units](Parsing-Options) — control notation, ASCII substitution, and ambiguity resolution.
+  - [Formatting](Formatting) — format values and units with .NET format strings.
+  - [Localization](Localization) — built-in and custom unit-name localizers.
+  - [JSON serialization](Json-Serialization) — object and compact string representations.
 - [Arithmetic operations](Arithmetic-Operations) — addition, subtraction, scalar operations, derived quantities, and temperature deltas.
 - [Comparison](Comparison) — compare quantities after accounting for their units.
 - [Examples](Examples) — runnable console and WPF applications in the source repository.

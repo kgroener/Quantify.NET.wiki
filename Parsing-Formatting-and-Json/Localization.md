@@ -100,4 +100,4 @@ In a resource file, units at reference conditions are translated with the `Condi
 
 - [Formatting](Formatting) — the `n` unit-format flag and format providers.
 - [Parsing](Parsing) — why localized display names are not guaranteed to round-trip.
-- [Normal and standard volumes](Quantities-and-Units/Normal-and-Standard-Volumes) — units at reference conditions.
+- [Normal and standard volumes](Normal-and-Standard-Volumes) — units at reference conditions.

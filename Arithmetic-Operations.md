@@ -30,7 +30,7 @@ Length length7 = length1 * 25d.Percent;
 Length length8 = length1 / 25d.Percent;
 ```
 
-Use `TemperatureDifference` for temperature deltas. An absolute `Temperature` and its difference type have different arithmetic behavior; see [Ratios](Quantities-and-Units/Ratios) for the restrictions on scaling reference-point quantities.
+Use `TemperatureDifference` for temperature deltas. An absolute `Temperature` and its difference type have different arithmetic behavior; see [Ratios](Ratios) for the restrictions on scaling reference-point quantities.
 
 ## Derive new quantities
 
@@ -43,10 +43,10 @@ Velocity velocity = length1 / Time.Of(10, TimeUnit.Minute);
 
 Other examples include `Mass * Acceleration → Force`, `Power / Velocity → Force`, and `Force * Length → Energy` when the corresponding operators are defined for the quantity types.
 
-Dividing two quantities of the same type produces a `Ratio<TValue>`. The units of both operands are retained in the composite ratio unit until the ratio is converted. See [Ratios](Quantities-and-Units/Ratios) for conversion and scaling examples.
+Dividing two quantities of the same type produces a `Ratio<TValue>`. The units of both operands are retained in the composite ratio unit until the ratio is converted. See [Ratios](Ratios) for conversion and scaling examples.
 
 ## Numeric types
 
-The same operations are available on generic quantities such as `Length<TValue>` when the selected numeric type supports the required operations. Non-generic quantities use `double`; see [Numeric types](Quantities-and-Units/Numeric-Types) for the available representations.
+The same operations are available on generic quantities such as `Length<TValue>` when the selected numeric type supports the required operations. Non-generic quantities use `double`; see [Numeric types](Numeric-Types) for the available representations.
 
 For unit-aware comparisons, see [Comparison](Comparison).

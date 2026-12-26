@@ -25,4 +25,4 @@ Comparison is type-safe: quantities of different dimensions cannot be compared a
 
 `Equals` is different: it compares the numeric values with tolerance but also requires the units to be equal. Consequently, two quantities can represent the same physical amount and compare equal with `==` while `Equals` returns `false` because their units differ. Use `IsSameAs` when you want to make that physical-equality intent explicit.
 
-For ratios and dimensionless comparisons, see [Ratios](Quantities-and-Units/Ratios).
+For ratios and dimensionless comparisons, see [Ratios](Ratios).

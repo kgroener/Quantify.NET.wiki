@@ -56,7 +56,7 @@ Area<double> area = 12d.Meter.Squared;
 Power<double> power = 100d.Gram.Meter.Squared.Per.Second.Cubed;
 ```
 
-`Quantity.Of(value, unit)` remains useful when the unit is selected at runtime or when you prefer explicit construction. Chains spanning more than two dimensions are only available in the unit's SI base unit and base unit form; other combinations can be built through the [unit builders](Quantities-and-Units/Unit-Composition).
+`Quantity.Of(value, unit)` remains useful when the unit is selected at runtime or when you prefer explicit construction. Chains spanning more than two dimensions are only available in the unit's SI base unit and base unit form; other combinations can be built through the [unit builders](Unit-Composition).
 
 ## Next steps
 
