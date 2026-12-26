@@ -49,6 +49,6 @@ Implement `IPressureOffset<TSelf>` to define a custom pressure reference. The in
 
 ## Related pages
 
-- [Quantities and units](../Quantities-and-Units) — general quantity and unit conversion.
-- [Arithmetic operations](../Arithmetic-Operations) — arithmetic with referenced and difference quantities.
+- [Quantities and units](Quantities-and-Units) — general quantity and unit conversion.
+- [Arithmetic operations](Arithmetic-Operations) — arithmetic with referenced and difference quantities.
 - [Normal and standard volumes](Normal-and-Standard-Volumes) — another kind of quantity with reference conditions encoded in its unit type.

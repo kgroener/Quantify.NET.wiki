@@ -1,6 +1,6 @@
 # Pressure
 
-[← Supported quantities](../Supported-Quantities) · [Unit composition](../Unit-Composition)
+[← Supported quantities](Supported-Quantities) · [Unit composition](Unit-Composition)
 
 ## Base form
 
@@ -14,7 +14,7 @@ Use `Pressure` for absolute, gauge, differential, and general pressure measureme
 
 ### Arithmetic
 
-The unreferenced `Pressure` type supports the common generated operations and ratio scaling. Referenced forms have separate delta and conversion rules in the section below. See [Arithmetic operations](../../Arithmetic-Operations).
+The unreferenced `Pressure` type supports the common generated operations and ratio scaling. Referenced forms have separate delta and conversion rules in the section below. See [Arithmetic operations](Arithmetic-Operations).
 
 The table lists concrete, `double`-based cross-quantity operators. Generic forms expose corresponding operators where supported.
 
@@ -71,7 +71,7 @@ Declared units (generated metric-prefixed and composite variants are additional)
 
 ### Non-standard behavior and API
 
-Referenced pressures use `Pressure<TValue, TReference>` with `Absolute`, `Gauge`, or `Differential` references. Use `ConvertTo<TReferenceTo>()` to change references. Differential pressures have no known reference, so conversions to or from absolute/gauge references throw `InvalidOperationException`. Casting to unreferenced `Pressure<TValue>` reinterprets the value rather than converting the reference. See [Pressure references](../Pressure-References).
+Referenced pressures use `Pressure<TValue, TReference>` with `Absolute`, `Gauge`, or `Differential` references. Use `ConvertTo<TReferenceTo>()` to change references. Differential pressures have no known reference, so conversions to or from absolute/gauge references throw `InvalidOperationException`. Casting to unreferenced `Pressure<TValue>` reinterprets the value rather than converting the reference. See [Pressure references](Pressure-References).
 
 ## Referenced pressures
 
@@ -116,10 +116,10 @@ The reference is part of the unit and quantity type:
 
 ### Non-standard behavior and API
 
-Referenced pressures use `Pressure<TValue, TReference>` with `Absolute`, `Gauge`, or `Differential` references. Use `ConvertTo<TReferenceTo>()` to change references. Differential pressures have no known reference, so conversions to or from absolute/gauge references throw `InvalidOperationException`. Casting to unreferenced `Pressure<TValue>` reinterprets the value rather than converting the reference. See [Pressure references](../Pressure-References).
+Referenced pressures use `Pressure<TValue, TReference>` with `Absolute`, `Gauge`, or `Differential` references. Use `ConvertTo<TReferenceTo>()` to change references. Differential pressures have no known reference, so conversions to or from absolute/gauge references throw `InvalidOperationException`. Casting to unreferenced `Pressure<TValue>` reinterprets the value rather than converting the reference. See [Pressure references](Pressure-References).
 
 ## Related documentation
 
-- [Supported quantities](../Supported-Quantities) — catalog and links to every quantity page.
-- [Arithmetic operations](../../Arithmetic-Operations) — common and derived arithmetic.
-- [Unit composition](../Unit-Composition) — prefixes, composites, metadata, and enumeration.
+- [Supported quantities](Supported-Quantities) — catalog and links to every quantity page.
+- [Arithmetic operations](Arithmetic-Operations) — common and derived arithmetic.
+- [Unit composition](Unit-Composition) — prefixes, composites, metadata, and enumeration.

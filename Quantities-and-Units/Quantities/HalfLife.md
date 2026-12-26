@@ -1,6 +1,6 @@
 # HalfLife
 
-[← Supported quantities](../Supported-Quantities) · [Unit composition](../Unit-Composition)
+[← Supported quantities](Supported-Quantities) · [Unit composition](Unit-Composition)
 
 ## Overview
 
@@ -14,7 +14,7 @@ Use `HalfLife` for radioactive decay and exponential decay calculations.
 
 ### Arithmetic
 
-The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](../../Arithmetic-Operations).
+The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](Arithmetic-Operations).
 
 The table lists concrete, `double`-based cross-quantity operators. Generic forms expose corresponding operators where supported.
 
@@ -50,6 +50,6 @@ The `cs` abbreviation can also mean centisecond. Use `ParsingOptions` and `Ambig
 
 ## Related documentation
 
-- [Supported quantities](../Supported-Quantities) — catalog and links to every quantity page.
-- [Arithmetic operations](../../Arithmetic-Operations) — common and derived arithmetic.
-- [Unit composition](../Unit-Composition) — prefixes, composites, metadata, and enumeration.
+- [Supported quantities](Supported-Quantities) — catalog and links to every quantity page.
+- [Arithmetic operations](Arithmetic-Operations) — common and derived arithmetic.
+- [Unit composition](Unit-Composition) — prefixes, composites, metadata, and enumeration.

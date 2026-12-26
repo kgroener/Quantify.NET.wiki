@@ -1,6 +1,6 @@
 # Ratio
 
-[← Supported quantities](../Supported-Quantities) · [Unit composition](../Unit-Composition)
+[← Supported quantities](Supported-Quantities) · [Unit composition](Unit-Composition)
 
 ## Overview
 
@@ -15,7 +15,7 @@ Use `Ratio` for dimensionless ratios, percentages, parts-per notation, and scali
 ### Arithmetic
 
 Dividing two quantities of the same type produces a `Ratio`; multiplying or dividing a linear quantity by a ratio scales it while preserving the quantity unit. Reference-point quantities are excluded from ratio scaling.
-See [Ratios](../Ratios) and [Arithmetic operations](../../Arithmetic-Operations) for the complete rules.
+See [Ratios](Ratios) and [Arithmetic operations](Arithmetic-Operations) for the complete rules.
 
 ### Defined units
 
@@ -45,10 +45,10 @@ Declared units (generated metric-prefixed and composite variants are additional)
 
 ### Non-standard behavior and API
 
-A dimensionless quantity whose division of same-type quantities preserves both units in a composite ratio unit. `RatioUnit.PerUnit` has an empty canonical abbreviation; `pu` and `per unit` are aliases. Reference-point quantities are excluded from ratio scaling. See [Ratios](../Ratios).
+A dimensionless quantity whose division of same-type quantities preserves both units in a composite ratio unit. `RatioUnit.PerUnit` has an empty canonical abbreviation; `pu` and `per unit` are aliases. Reference-point quantities are excluded from ratio scaling. See [Ratios](Ratios).
 
 ## Related documentation
 
-- [Supported quantities](../Supported-Quantities) — catalog and links to every quantity page.
-- [Arithmetic operations](../../Arithmetic-Operations) — common and derived arithmetic.
-- [Unit composition](../Unit-Composition) — prefixes, composites, metadata, and enumeration.
+- [Supported quantities](Supported-Quantities) — catalog and links to every quantity page.
+- [Arithmetic operations](Arithmetic-Operations) — common and derived arithmetic.
+- [Unit composition](Unit-Composition) — prefixes, composites, metadata, and enumeration.

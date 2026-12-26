@@ -1,6 +1,6 @@
 # ElectricPotential
 
-[← Supported quantities](../Supported-Quantities) · [Unit composition](../Unit-Composition)
+[← Supported quantities](Supported-Quantities) · [Unit composition](Unit-Composition)
 
 ## Overview
 
@@ -14,7 +14,7 @@ Use `ElectricPotential` for absolute electric potential and reference-point calc
 
 ### Arithmetic
 
-`ElectricPotential` supports scalar operations and division to `Ratio`. Use `ElectricPotentialDifference` for deltas; absolute potential is not scaled by a ratio. See [Arithmetic operations](../../Arithmetic-Operations).
+`ElectricPotential` supports scalar operations and division to `Ratio`. Use `ElectricPotentialDifference` for deltas; absolute potential is not scaled by a ratio. See [Arithmetic operations](Arithmetic-Operations).
 
 The table lists concrete, `double`-based cross-quantity operators. Generic forms expose corresponding operators where supported.
 
@@ -50,6 +50,6 @@ This is a reference-point quantity. Use `ElectricPotentialDifference` for potent
 
 ## Related documentation
 
-- [Supported quantities](../Supported-Quantities) — catalog and links to every quantity page.
-- [Arithmetic operations](../../Arithmetic-Operations) — common and derived arithmetic.
-- [Unit composition](../Unit-Composition) — prefixes, composites, metadata, and enumeration.
+- [Supported quantities](Supported-Quantities) — catalog and links to every quantity page.
+- [Arithmetic operations](Arithmetic-Operations) — common and derived arithmetic.
+- [Unit composition](Unit-Composition) — prefixes, composites, metadata, and enumeration.

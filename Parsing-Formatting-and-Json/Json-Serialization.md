@@ -31,4 +31,4 @@ Invalid JSON input throws `JsonException`. The converter factory handles quantit
 
 - [Parsing](Parsing) — unit and quantity text parsing used during deserialization.
 - [Formatting](Formatting) — the text representation used by compact string output.
-- [Getting started](../Getting-Started) — create quantities before serializing them.
+- [Getting started](Getting-Started) — create quantities before serializing them.

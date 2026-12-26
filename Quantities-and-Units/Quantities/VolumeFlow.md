@@ -1,6 +1,6 @@
 # VolumeFlow
 
-[← Supported quantities](../Supported-Quantities) · [Unit composition](../Unit-Composition)
+[← Supported quantities](Supported-Quantities) · [Unit composition](Unit-Composition)
 
 ## Base form
 
@@ -14,7 +14,7 @@ Use `VolumeFlow` for volumetric flow rates and fluid-transfer calculations.
 
 ### Arithmetic
 
-The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](../../Arithmetic-Operations).
+The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](Arithmetic-Operations).
 
 The table lists concrete, `double`-based cross-quantity operators. Generic forms expose corresponding operators where supported.
 
@@ -51,7 +51,7 @@ For each base `VolumeFlowUnit`, `Normal()` and `Standard()` create conditioned v
 
 ### Non-standard behavior and API
 
-Conditioned flow units are created with `Normal()`, `Standard()`, or `AtConditions<TConditions>()`. `Quantify.NET.Extensions.QuantityExtensions.ToConditions` converts a flow between condition sets using the ideal gas law. Named `NormalVolumeFlowUnits` include SCCM, SLPM, and the SLM alias. See [Normal and standard volumes](../Normal-and-Standard-Volumes).
+Conditioned flow units are created with `Normal()`, `Standard()`, or `AtConditions<TConditions>()`. `Quantify.NET.Extensions.QuantityExtensions.ToConditions` converts a flow between condition sets using the ideal gas law. Named `NormalVolumeFlowUnits` include SCCM, SLPM, and the SLM alias. See [Normal and standard volumes](Normal-and-Standard-Volumes).
 
 ## Normal volume flow
 
@@ -65,7 +65,7 @@ Use `NormalVolumeFlow` for gas flow rates specified at normal conditions.
 
 ### Arithmetic
 
-The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](../../Arithmetic-Operations).
+The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](Arithmetic-Operations).
 
 The table lists concrete, `double`-based cross-quantity operators. Generic forms expose corresponding operators where supported.
 
@@ -111,7 +111,7 @@ Use `StandardVolumeFlow` for gas flow rates specified at standard conditions.
 
 ### Arithmetic
 
-The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](../../Arithmetic-Operations).
+The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](Arithmetic-Operations).
 
 The table lists concrete, `double`-based cross-quantity operators. Generic forms expose corresponding operators where supported.
 
@@ -147,6 +147,6 @@ Uses `VolumeFlowUnit<StandardConditions>`. Convert between normal and standard f
 
 ## Related documentation
 
-- [Supported quantities](../Supported-Quantities) — catalog and links to every quantity page.
-- [Arithmetic operations](../../Arithmetic-Operations) — common and derived arithmetic.
-- [Unit composition](../Unit-Composition) — prefixes, composites, metadata, and enumeration.
+- [Supported quantities](Supported-Quantities) — catalog and links to every quantity page.
+- [Arithmetic operations](Arithmetic-Operations) — common and derived arithmetic.
+- [Unit composition](Unit-Composition) — prefixes, composites, metadata, and enumeration.

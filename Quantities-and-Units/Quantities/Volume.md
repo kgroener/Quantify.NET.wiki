@@ -1,6 +1,6 @@
 # Volume
 
-[← Supported quantities](../Supported-Quantities) · [Unit composition](../Unit-Composition)
+[← Supported quantities](Supported-Quantities) · [Unit composition](Unit-Composition)
 
 ## Base form
 
@@ -14,7 +14,7 @@ Use `Volume` for capacity, displacement, and three-dimensional space.
 
 ### Arithmetic
 
-The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](../../Arithmetic-Operations).
+The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](Arithmetic-Operations).
 
 The table lists concrete, `double`-based cross-quantity operators. Generic forms expose corresponding operators where supported.
 
@@ -99,7 +99,7 @@ For each base `VolumeUnit`, `Normal()` and `Standard()` create conditioned varia
 
 ### Non-standard behavior and API
 
-Conditioned forms use `VolumeUnit<TConditions>`. `Normal()` and `Standard()` create normal and standard units; conversion between conditions applies the ideal gas law. See [Normal and standard volumes](../Normal-and-Standard-Volumes).
+Conditioned forms use `VolumeUnit<TConditions>`. `Normal()` and `Standard()` create normal and standard units; conversion between conditions applies the ideal gas law. See [Normal and standard volumes](Normal-and-Standard-Volumes).
 
 ## Normal volume
 
@@ -113,7 +113,7 @@ Use `NormalVolume` for gas volumes specified at normal conditions.
 
 ### Arithmetic
 
-The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](../../Arithmetic-Operations).
+The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](Arithmetic-Operations).
 
 The table lists concrete, `double`-based cross-quantity operators. Generic forms expose corresponding operators where supported.
 
@@ -152,7 +152,7 @@ Use `StandardVolume` for gas volumes specified at standard conditions.
 
 ### Arithmetic
 
-The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](../../Arithmetic-Operations).
+The common generated API supports scalar multiplication and division, same-quantity division to `Ratio`, and delta-aware addition and subtraction. Linear quantities also support ratio scaling. See [Arithmetic operations](Arithmetic-Operations).
 
 The table lists concrete, `double`-based cross-quantity operators. Generic forms expose corresponding operators where supported.
 
@@ -181,6 +181,6 @@ Uses `VolumeUnit<StandardConditions>` (20 °C and 1 atm). The unit carries the `
 
 ## Related documentation
 
-- [Supported quantities](../Supported-Quantities) — catalog and links to every quantity page.
-- [Arithmetic operations](../../Arithmetic-Operations) — common and derived arithmetic.
-- [Unit composition](../Unit-Composition) — prefixes, composites, metadata, and enumeration.
+- [Supported quantities](Supported-Quantities) — catalog and links to every quantity page.
+- [Arithmetic operations](Arithmetic-Operations) — common and derived arithmetic.
+- [Unit composition](Unit-Composition) — prefixes, composites, metadata, and enumeration.

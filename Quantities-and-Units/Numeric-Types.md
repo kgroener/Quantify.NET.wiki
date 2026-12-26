@@ -23,10 +23,10 @@ For high-precision calculations, the library provides `Rational32`, `Rational64`
 | `Rational32`, `Rational64` | Rational calculations with smaller numeric components |
 | `Rational128`, `Rational256` | Rational calculations with larger numeric components and higher precision |
 
-The [benchmarks](../Benchmarks) compare numeric-type and quantity-arithmetic performance. Benchmark results are machine-specific; choose a backing type based on your precision, range, and performance requirements.
+The [benchmarks](Benchmarks) compare numeric-type and quantity-arithmetic performance. Benchmark results are machine-specific; choose a backing type based on your precision, range, and performance requirements.
 
 ## Related pages
 
-- [Quantities and units](../Quantities-and-Units) — type-safe quantities and conversion.
-- [Arithmetic operations](../Arithmetic-Operations) — operations on generic and non-generic quantities.
+- [Quantities and units](Quantities-and-Units) — type-safe quantities and conversion.
+- [Arithmetic operations](Arithmetic-Operations) — operations on generic and non-generic quantities.
 - [Unit composition](Unit-Composition) — units used by generic quantities.

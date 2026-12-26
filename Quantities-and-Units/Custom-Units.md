@@ -28,5 +28,5 @@ For explicit or nonlinear conversions, `RegisterExplicitConversion(from, to, con
 ## Related pages
 
 - [Unit composition and discovery](Unit-Composition) — metadata, registered units, and enumeration.
-- [Parsing](../Parsing-Formatting-and-Json/Parsing) — parsing declared, prefixed, composite, and custom units.
+- [Parsing](Parsing-Formatting-and-Json/Parsing) — parsing declared, prefixed, composite, and custom units.
 - [Supported quantities](Supported-Quantities) — the built-in quantity catalog.

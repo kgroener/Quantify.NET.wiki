@@ -1,6 +1,6 @@
 # Temperature
 
-[← Supported quantities](../Supported-Quantities) · [Unit composition](../Unit-Composition)
+[← Supported quantities](Supported-Quantities) · [Unit composition](Unit-Composition)
 
 ## Overview
 
@@ -14,7 +14,7 @@ Use `Temperature` for absolute temperature, thermal calculations, and reference-
 
 ### Arithmetic
 
-`Temperature` supports scalar operations and division to `Ratio`. Addition and subtraction use `TemperatureDifference`; absolute temperature is not scaled by a ratio. See [Arithmetic operations](../../Arithmetic-Operations).
+`Temperature` supports scalar operations and division to `Ratio`. Addition and subtraction use `TemperatureDifference`; absolute temperature is not scaled by a ratio. See [Arithmetic operations](Arithmetic-Operations).
 
 The table lists concrete, `double`-based cross-quantity operators. Generic forms expose corresponding operators where supported.
 
@@ -54,6 +54,6 @@ Absolute temperature is distinct from `TemperatureDifference`. Add or subtract a
 
 ## Related documentation
 
-- [Supported quantities](../Supported-Quantities) — catalog and links to every quantity page.
-- [Arithmetic operations](../../Arithmetic-Operations) — common and derived arithmetic.
-- [Unit composition](../Unit-Composition) — prefixes, composites, metadata, and enumeration.
+- [Supported quantities](Supported-Quantities) — catalog and links to every quantity page.
+- [Arithmetic operations](Arithmetic-Operations) — common and derived arithmetic.
+- [Unit composition](Unit-Composition) — prefixes, composites, metadata, and enumeration.

@@ -62,6 +62,6 @@ double factor = (double)share.ConvertTo(RatioUnit.ToOne);   // 0.25
 
 ## Related pages
 
-- [Arithmetic operations](../Arithmetic-Operations) — scalar and derived-quantity arithmetic.
-- [Comparison](../Comparison) — unit-aware quantity comparison.
-- [Parsing](../Parsing-Formatting-and-Json/Parsing) — parsing ratio units and quantities.
+- [Arithmetic operations](Arithmetic-Operations) — scalar and derived-quantity arithmetic.
+- [Comparison](Comparison) — unit-aware quantity comparison.
+- [Parsing](Parsing-Formatting-and-Json/Parsing) — parsing ratio units and quantities.

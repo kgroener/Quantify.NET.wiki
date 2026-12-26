@@ -26,5 +26,5 @@ String and span-based parsing APIs are available. Parsing can also resolve input
 
 - [Parsing options](Parsing-Options) — notation, ASCII substitution, and ambiguity resolution.
 - [Formatting](Formatting) — produce parseable abbreviation formats and display-oriented names.
-- [Custom units](../Quantities-and-Units/Custom-Units) — register units for parsing and conversion.
+- [Custom units](Quantities-and-Units/Custom-Units) — register units for parsing and conversion.
 - [JSON serialization](Json-Serialization) — JSON uses the same unit parsing rules when reading values.

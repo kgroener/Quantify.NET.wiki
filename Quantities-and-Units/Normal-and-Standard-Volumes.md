@@ -54,5 +54,5 @@ Implement `IUnitConditions<TSelf>` to define a custom condition set with tempera
 ## Related pages
 
 - [Pressure references](Pressure-References) — reference information in pressure quantity and unit types.
-- [Parsing](../Parsing-Formatting-and-Json/Parsing) — parsing conditioned volume units and their ASCII forms.
-- [Formatting](../Parsing-Formatting-and-Json/Formatting) — formatting ASCII and localized unit names.
+- [Parsing](Parsing-Formatting-and-Json/Parsing) — parsing conditioned volume units and their ASCII forms.
+- [Formatting](Parsing-Formatting-and-Json/Formatting) — formatting ASCII and localized unit names.

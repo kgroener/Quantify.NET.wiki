@@ -28,7 +28,7 @@ LengthUnit.TryParse("kilometer", null, options, out _);                   // fal
 | Option | Description | Default |
 | --- | --- | --- |
 | `Mode` | Parse units `ByAbbreviation` (for example `km`), `ByName` (for example `kilometer`), or `ByAbbreviationOrName`. Composite units are parsed by abbreviation only. | `ByAbbreviationOrName` |
-| `AllowAsciiSubstitution` | Accept ASCII substitutes for Unicode characters: `.` and `*` as separators, exponents such as `m2`, `m^2`, or `s-1`, `u` for the micro prefix (`um`), and the ASCII postfix of [normal and standard volumes](../Quantities-and-Units/Normal-and-Standard-Volumes) (for example `m3n`). | `true` |
+| `AllowAsciiSubstitution` | Accept ASCII substitutes for Unicode characters: `.` and `*` as separators, exponents such as `m2`, `m^2`, or `s-1`, `u` for the micro prefix (`um`), and the ASCII postfix of [normal and standard volumes](Quantities-and-Units/Normal-and-Standard-Volumes) (for example `m3n`). | `true` |
 | `AcceptedDenominators` | The accepted notations for the denominator of a composite unit. This is a flags enumeration; see below. | `All` |
 | `AmbiguousUnitResolver` | Selects the unit when the input matches several units. | `PreferMetric` |
 
@@ -92,4 +92,4 @@ var quantity = Quantity.Parse("5 cs", null, options); // HalfLife
 
 - [Parsing](Parsing) — the basic parsing syntax and accepted names.
 - [Formatting](Formatting) — output formats that can be parsed back when using abbreviations.
-- [Normal and standard volumes](../Quantities-and-Units/Normal-and-Standard-Volumes) — ASCII postfixes for conditioned volumes.
+- [Normal and standard volumes](Quantities-and-Units/Normal-and-Standard-Volumes) — ASCII postfixes for conditioned volumes.
