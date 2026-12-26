@@ -1,5 +1,7 @@
 # Benchmarks
 
+These results come from `Benchmarks/Quantify.NET.Benchmarks` in the source repository. See the [repository guide](Repository-Guide) for the benchmark project and build commands. Results are machine-specific; use them to compare scenarios rather than as fixed performance guarantees.
+
 ``` ini
 BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9911/25H2/2025Update/HudsonValley2)
 Intel Core Ultra 7 255H 2.00GHz, 1 CPU, 16 logical and 16 physical cores
@@ -185,3 +187,5 @@ resources, and compose prefixed and composite names from their parts on each cal
 | ParseUnit_Composite | 40.88 ms |
 | Units_Power         | 50.76 ms |
 | FormatLocalizedName | 92.28 ms |
+
+`FormatLocalizedName` formats `5 km` with its German name, which includes loading the `de-DE` culture data and the embedded unit name resources.

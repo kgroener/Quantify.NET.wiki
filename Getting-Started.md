@@ -8,7 +8,13 @@ Install the NuGet package:
 dotnet add package Quantify.NET
 ```
 
-The library project currently targets .NET 10. In code, import the quantity and unit namespaces:
+In the Visual Studio Package Manager console, you can also use:
+
+```powershell
+Install-Package Quantify.NET
+```
+
+The library project targets .NET 10. Import the quantity and unit namespaces:
 
 ```csharp
 using Quantify.NET.Quantities;
@@ -34,7 +40,7 @@ Area floor = Length.Of(4, LengthUnit.Meter) * Length.Of(3, LengthUnit.Meter);
 Velocity speed = Length.Of(100, LengthUnit.Meter) / Time.Of(10, TimeUnit.Second);
 ```
 
-For temperature arithmetic, use `TemperatureDifference` for deltas rather than treating a difference as an absolute temperature.
+For temperature arithmetic, use `TemperatureDifference` for deltas rather than treating a difference as an absolute temperature. See [Arithmetic operations](Arithmetic-Operations) for the complete examples, including ratio scaling.
 
 ## Fluent builders
 
@@ -47,8 +53,13 @@ using Quantify.NET.Quantities;
 Length<double> distance = 100d.Kilo.Meter;
 Velocity<double> speed = 25d.Meter.Per.Second;
 Area<double> area = 12d.Meter.Squared;
+Power<double> power = 100d.Gram.Meter.Squared.Per.Second.Cubed;
 ```
 
-`Quantity.Of(value, unit)` remains useful when the unit is selected at runtime or when you prefer explicit construction.
+`Quantity.Of(value, unit)` remains useful when the unit is selected at runtime or when you prefer explicit construction. Chains spanning more than two dimensions are only available in the unit's SI base unit and base unit form; other combinations can be built through the [unit builders](Quantities-and-Units/Unit-Composition).
 
-See [Quantities and units](Quantities-and-Units) for composition, numeric types, and unit discovery.
+## Next steps
+
+- [Quantities and units](Quantities-and-Units) for the quantity catalog, numeric types, metadata, and custom units.
+- [Parsing, formatting, and JSON](Parsing-Formatting-and-Json) for text input, display, localization, and serialization.
+- [Examples](Examples) for runnable applications that use the library.
